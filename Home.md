@@ -1,0 +1,1 @@
+Welcome to the br.vetores.endemias.api wiki!
