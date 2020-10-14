@@ -1,56 +1,81 @@
-# Os recursos disponíveis são os seguintes:
-## Agente de Endemias
+# Os recursos disponíveis são os seguintes
+As requisições de consulta do tipo GET retornam um objeto tipo JSON. Para executar requisições POST e UPDATE será necessário informar um corpo na requisição também do tipo JSON. Como no exemplo abaixo:
+```
+{
+   "name":"John", 
+   "age":30, 
+   "car":null
+}
+```
 
-Disponível por meio da rota:
+## Agente de Endemias
+Endpoint:
 > /agente
 
-## Atividade do Dia (Tipo de Atividade realizada no dia de trabalho)
+Para cadastrar um novo Agente de Endemias acesse:
+> Path        | Request
+> ----------- | ------
+> /agente     | POST
 
+E informe no corpo da requisição:
+```  
+{
+    "agente_cns": "222224444466666",
+    "agente_apelido": "Eloi",
+    "agente_nome_completo": "Jose Eloi"
+  }
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"agente_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.
+> /agente/:id | GET e UPDATE
+
+## Atividade do Dia
+Tipo de Atividade realizada no dia de trabalho
 Disponível por meio da rota:
 > /atividade
 
-## Tipo de Visita (Tipo de Visita realizada no dia de trabalho)
-
+## Tipo de Visita
+Tipo de Visita realizada no dia de trabalho
 Disponível por meio da rota:
 > /visita/tipo
 
-## Tipo de Status de uma Visita (Situação de uma Visita realizada)
-
+## Tipo de Status de uma Visita
+Situação de uma Visita realizada
 Disponível por meio da rota:
 > /visita/status
 
-## Tipo de Imóvel Visitado (Tipo de Imóvel vistoriado)
-
+## Tipo de Imóvel Visitado
+Tipo de Imóvel vistoriado
 Disponível por meio da rota:
 > /imovel/tipos
 
-## Região (Regiões das localidades cadastradas para os ciclos)
-
+## Região
+Regiões das localidades cadastradas para os ciclos
 Disponível por meio da rota:
 > /regioes
 
-## Localidade (Localidades cadastradas em um município)
-
+## Localidade
+Localidades cadastradas em um município
 Disponível por meio da rota:
 > /regioes
 
-## Município (Municípios cadastradas servindo de base para Localidades e Regiões)
-
-Disponível por meio da rota:
+## Município
+Municípios cadastradas servindo de base para Localidades e Regiões
+Endpoint:
 > /municipios
 
-## Depósitos de focos para Aedes Aegypti (Base de tipos e suas descrições)
+Recursos disponíveis:
 
+## Depósitos de focos para Aedes Aegypti
+Base de tipos e suas descrições
 Disponível por meio da rota:
 > /depositos
 
-## Visitas (Informações coletadas pelo agente de endemias durante uma visita domiciliar)
-
+## Visitas
+Informações coletadas pelo agente de endemias durante uma visita domiciliar
 Disponível por meio da rota:
 > /visitas
 
 ## Depósitos por Visita
 Informações sobre depósitos identificados ou tratados pelo agente de endemias durante uma visita domiciliar
-
 Disponível por meio da rota:
 > /depositosvisitas
