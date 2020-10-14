@@ -7,4 +7,4 @@ O aplicativo CLIC - Agente é focado no agente municipal de endemias e buscou si
 
 O Aplicativo está sendo desenvolvido pelo Centro Integrado de Tecnologia da Informação do Itanhy - [CITI²](www.citii.com.br).
 
-Navegue pela Wiki (no menu lateral à Direita **>**) para entender mais detalhes do Projeto.
+Navegue pela Wiki (no menu lateral à Direita -->) para entender mais detalhes do Projeto.
