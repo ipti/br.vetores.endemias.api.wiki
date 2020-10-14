@@ -49,11 +49,49 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > Path            | Request
 > --------------- | ------
 > /agente/     | GET
-<br>
+
 ## Atividade do Dia
 Tipo de Atividade realizada no dia de trabalho
-Disponível por meio da rota:
-> /atividade
+Endpoints:
+> Path        | Request
+> ----------- | ------
+> /atividade     | GET e POST
+> /atividade/:id | GET e UPDATE
+
+Para **Cadastrar** uma nova Atividade do Dia acesse:
+> Path        | Request
+> ----------- | ------
+> /atividade     | POST
+
+e informe no corpo da requisição:
+```  
+{
+   "atv_dia_sigla": "T + AQ",
+   "atv_dia_descricao": "Tratamento"
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"atv_dia_id": 13}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** um novo Agente de Endemias acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/agente/1022`:
+> Path            | Request
+> --------------- | ------
+> /agente/:id     | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+    "agente_cns": "222224444466666",
+    "agente_apelido": "Eloi",
+    "agente_nome_completo": "Jose Eloi"
+  }
+```
+Para **Visualizar** um novo Agente de Endemias acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/agente/1022`:
+> Path            | Request
+> --------------- | ------
+> /agente/:id     | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/agente`
+> Path            | Request
+> --------------- | ------
+> /agente/     | GET
 
 ## Tipo de Visita
 Tipo de Visita realizada no dia de trabalho
