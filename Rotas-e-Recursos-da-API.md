@@ -1,4 +1,3 @@
-# Os recursos disponíveis são os seguintes
 As requisições de consulta do tipo GET retornam um objeto tipo JSON. Para executar requisições POST e UPDATE será necessário informar um corpo na requisição também do tipo JSON. Como no exemplo abaixo:
 ```
 {
@@ -9,15 +8,18 @@ As requisições de consulta do tipo GET retornam um objeto tipo JSON. Para exec
 ```
 
 ## Agente de Endemias
-Endpoint:
-> /agente
+Endpoints:
+> Path        | Request
+> ----------- | ------
+> /agente     | GET e POST
+> /agente/:id | GET e UPDATE
 
-Para cadastrar um novo Agente de Endemias acesse:
+Para **Cadastrar** um novo Agente de Endemias acesse:
 > Path        | Request
 > ----------- | ------
 > /agente     | POST
 
-E informe no corpo da requisição:
+e informe no corpo da requisição:
 ```  
 {
     "agente_cns": "222224444466666",
@@ -25,9 +27,29 @@ E informe no corpo da requisição:
     "agente_nome_completo": "Jose Eloi"
   }
 ```
-Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"agente_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.
-> /agente/:id | GET e UPDATE
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"agente_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** um novo Agente de Endemias acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/agente/1022`:
+> Path            | Request
+> --------------- | ------
+> /agente/:id     | UPDATE ou PUT
 
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+    "agente_cns": "222224444466666",
+    "agente_apelido": "Eloi",
+    "agente_nome_completo": "Jose Eloi"
+  }
+```
+Para **Visualizar** um novo Agente de Endemias acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/agente/1022`:
+> Path            | Request
+> --------------- | ------
+> /agente/:id     | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/agente`
+> Path            | Request
+> --------------- | ------
+> /agente/     | GET
+<br>
 ## Atividade do Dia
 Tipo de Atividade realizada no dia de trabalho
 Disponível por meio da rota:
