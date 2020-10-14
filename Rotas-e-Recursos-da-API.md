@@ -17,4 +17,40 @@ Disponível por meio da rota:
 ## Tipo de Status de uma Visita (Situação de uma Visita realizada)
 
 Disponível por meio da rota:
-> /visita/tipo
+> /visita/status
+
+## Tipo de Imóvel Visitado (Tipo de Imóvel vistoriado)
+
+Disponível por meio da rota:
+> /imovel/tipos
+
+## Região (Regiões das localidades cadastradas para os ciclos)
+
+Disponível por meio da rota:
+> /regioes
+
+## Localidade (Localidades cadastradas em um município)
+
+Disponível por meio da rota:
+> /regioes
+
+## Município (Municípios cadastradas servindo de base para Localidades e Regiões)
+
+Disponível por meio da rota:
+> /municipios
+
+## Depósitos de focos para Aedes Aegypti (Base de tipos e suas descrições)
+
+Disponível por meio da rota:
+> /depositos
+
+## Visitas (Informações coletadas pelo agente de endemias durante uma visita domiciliar)
+
+Disponível por meio da rota:
+> /visitas
+
+## Depósitos por Visita
+Informações sobre depósitos identificados ou tratados pelo agente de endemias durante uma visita domiciliar
+
+Disponível por meio da rota:
+> /depositosvisitas
