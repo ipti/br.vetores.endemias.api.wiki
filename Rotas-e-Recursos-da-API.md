@@ -94,8 +94,43 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 
 ## Tipo de Visita
 Tipo de Visita realizada no dia de trabalho
-Disponível por meio da rota:
-> /visita/tipo
+Endpoints:
+> Path             | Request
+> ---------------- | ------
+> /visita/tipo     | GET e POST
+> /visita/tipo/:id | GET e UPDATE
+
+Para **Cadastrar** um novo Tipo de Visita acesse:
+> Path             | Request
+> ---------------- | ------
+> /visita/tipo     | POST
+
+e informe no corpo da requisição:
+```  
+{
+    "visita_tipo_descricao": "Visita normal"
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"visita_tipo_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** um Tipo de Visita acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/visita/tipo/1`:
+> Path                 | Request
+> -------------------- | ------
+> /visita/tipo/:id     | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+    "visita_tipo_descricao": "Visita Recusada"
+}
+```
+Para **Visualizar** um Tipo de Visita acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/visita/tipo/1`:
+> Path                 | Request
+> -------------------- | ------
+> /visita/tipo/:id     | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/visita/tipo/`
+> Path                 | Request
+> -------------------- | ------
+> /visita/tipo/     | GET
 
 ## Tipo de Status de uma Visita
 Situação de uma Visita realizada
