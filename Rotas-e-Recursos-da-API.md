@@ -236,7 +236,7 @@ e informe no corpo da requisição:
 }
 ```
 Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"regiao_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
-Para **Editar** uma Região acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/regiao/1`:
+Para **Editar** uma Região acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/regioes/1`:
 > Path              | Request
 > ----------------- | ------
 > /regioes/:id      | UPDATE ou PUT
@@ -251,7 +251,7 @@ e informe no corpo da requisição as mudanças que pretende realizar:<br>
     "localidade_localidade_id": 1
 }
 ```
-Para **Visualizar** uma Região acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/regiao/1`:
+Para **Visualizar** uma Região acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/regioes/1`:
 > Path              | Request
 > ----------------- | ------
 > /regioes/:id      | GET
@@ -262,15 +262,52 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 
 ## Localidade
 Localidades cadastradas em um município
-Disponível por meio da rota:
-> /regioes
+Endpoints:
+> Path           | Request
+> -------------- | ------
+> /localidades/      | GET e POST
+> /localidades/:id   | GET e UPDATE
+
+Para **Cadastrar** uma nova Localidade acesse:
+> Path           | Request
+> -------------- | ------
+> /localidades/      | POST
+
+e informe no corpo da requisição:
+```  
+{
+    "localidade_nome_localidade": "Crasto",
+    "localidade_rua": "Estancia",
+    "municipio_municipio_id": 62
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"localidade_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** uma Localidade acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/localidades/1`:
+> Path           | Request
+> -------------- | ------
+> /localidades/:id      | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+    "localidade_nome_localidade": "Crasto",
+    "localidade_rua": "Dr. Miguel Praças",
+    "municipio_municipio_id": 62
+}
+```
+Para **Visualizar** uma Localidade acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/localidades/1`:
+> Path           | Request
+> -------------- | ------
+> /localidades/:id      | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/localidades/`
+> Path           | Request
+> -------------- | ------
+> /localidades/      | GET
 
 ## Município
 Municípios cadastradas servindo de base para Localidades e Regiões
 Endpoint:
 > /municipios
-
-Recursos disponíveis:
 
 ## Depósitos de focos para Aedes Aegypti
 Base de tipos e suas descrições
