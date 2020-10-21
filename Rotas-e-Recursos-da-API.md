@@ -325,7 +325,7 @@ e informe no corpo da requisição:
     "municipio_sigla_uf": "SE"
 }
 ```
-Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"localidade_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"municipio_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
 Para **Editar** um Município acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/municipios/1`:
 > Path           | Request
 > -------------- | ------
@@ -350,8 +350,45 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 
 ## Depósitos de focos para Aedes Aegypti
 Base de tipos e suas descrições
-Disponível por meio da rota:
-> /depositos
+Endpoints:
+> Path           | Request
+> -------------- | ------
+> /depositos/      | GET e POST
+> /depositos/:id   | GET e UPDATE
+
+Para **Cadastrar** um novo Depósito acesse:
+> Path           | Request
+> -------------- | ------
+> /depositos/      | POST
+
+e informe no corpo da requisição:
+```  
+{
+	"depositos_sigla": "A1", 
+	"depositos_descricao": "Caixas D`Água"
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"depositos_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** um Depósito acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/depositos/1`:
+> Path           | Request
+> -------------- | ------
+> /depositos/:id      | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+	"depositos_sigla": "A1", 
+	"depositos_descricao": "Caixas Dágua"
+}
+```
+Para **Visualizar** um Depósito acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/depositos/1`:
+> Path           | Request
+> -------------- | ------
+> /depositos/:id      | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/depositos/`
+> Path           | Request
+> -------------- | ------
+> /depositos/      | GET
 
 ## Visitas
 Informações coletadas pelo agente de endemias durante uma visita domiciliar
