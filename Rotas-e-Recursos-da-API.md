@@ -451,6 +451,59 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /visitas/      | GET
 
 ## Depósitos por Visita
-Informações sobre depósitos identificados ou tratados pelo agente de endemias durante uma visita domiciliar
-Disponível por meio da rota:
-> /depositosvisitas
+Informações sobre depósitos identificados ou tratados pelo agente de endemias durante uma visita domiciliar <br>
+Endpoints:
+> Path           | Request
+> -------------- | ------
+> /depositosvisitas/      | GET e POST
+> /depositosvisitas/:id   | GET e UPDATE
+
+Para **Cadastrar** novos Depósitos de Visitas acesse:
+> Path           | Request
+> -------------- | ------
+> /depositosvisitas/      | POST
+
+e informe no corpo da requisição:
+```
+{
+	"depositosvisitas_larv1_tipo": "Larvicida Starycide",
+	"depositosvisitas_larv1_qtd": 24,
+	"depositosvisitas_larv1_qtd_dep_tratados": 2,
+	"depositosvisitas_larv2_tipo": "Larvicida Starycide",
+	"depositosvisitas_larv2_qtd": 25,
+	"depositosvisitas_larv2_qtd_dep_tratados": 3,
+	"depositosvisitas_adulticida_tipo": "Adulticida Sccipt",
+	"depositosvisitas_larv1_qtd_cargas": 7,
+	"depositos_id": 1,
+	"visita_id": 5
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"depositosvisitas_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** um Depósito de Visita acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/depositosvisitas/1`:
+> Path           | Request
+> -------------- | ------
+> /depositosvisitas/:id      | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+	"depositosvisitas_larv1_tipo": "Larvicida Starycide",
+	"depositosvisitas_larv1_qtd": 24,
+	"depositosvisitas_larv1_qtd_dep_tratados": 2,
+	"depositosvisitas_larv2_tipo": "Larvicida Starycide",
+	"depositosvisitas_larv2_qtd": 25,
+	"depositosvisitas_larv2_qtd_dep_tratados": 3,
+	"depositosvisitas_adulticida_tipo": "Adulticida Sccipt",
+	"depositosvisitas_larv1_qtd_cargas": 7,
+	"depositos_id": 1,
+	"visita_id": 5
+}
+```
+Para **Visualizar** um Depósito de Visita acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/depositosvisitas/1`:
+> Path           | Request
+> -------------- | ------
+> /depositosvisitas/:id      | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/depositosvisitas/`
+> Path           | Request
+> -------------- | ------
+> /depositosvisitas/      | GET
