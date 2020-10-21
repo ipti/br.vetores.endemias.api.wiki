@@ -134,8 +134,44 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 
 ## Tipo de Status de uma Visita
 Situação de uma Visita realizada
-Disponível por meio da rota:
-> /visita/status
+Endpoints:
+> Path               | Request
+> ------------------ | ------
+> /visita/status/    | GET e POST
+> /visita/status/:id | GET e UPDATE
+
+Para **Cadastrar** um novo Tipo de Status de Visita acesse:
+> Path               | Request
+> ------------------ | ------
+> /visita/status/    | POST
+
+e informe no corpo da requisição:
+```  
+{
+   "visita_status_descricao": "Visita Realizada"
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"visita_status_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** um Tipo de Status de Visita acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/visita/status/1`:
+> Path               | Request
+> --------------------- | ------
+> /visita/status/:id    | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+   "visita_status_descricao": "Visita Cancelada"
+}
+```
+Para **Visualizar** um Tipo de Status de Visita acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/visita/status/1`:
+> Path                  | Request
+> --------------------- | ------
+> /visita/status/:id    | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/visita/status`
+> Path               | Request
+> ------------------ | ------
+> /visita/status/    | GET
+
 
 ## Tipo de Imóvel Visitado
 Tipo de Imóvel vistoriado
