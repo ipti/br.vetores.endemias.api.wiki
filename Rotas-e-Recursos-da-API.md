@@ -210,12 +210,55 @@ Para **Visualizar** um Tipo de Imóvel Visitado acesse o recurso informando o ID
 ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/imovel/tipo/`
 > Path             | Request
 > ---------------- | ------
-> /iomvel/tipo/    | GET
+> /imovel/tipo/    | GET
 
 ## Região
 Regiões das localidades cadastradas para os ciclos
-Disponível por meio da rota:
-> /regioes
+Endpoints:
+> Path           | Request
+> -------------- | ------
+> /regioes/      | GET e POST
+> /regioes/:id   | GET e UPDATE
+
+Para **Cadastrar** uma nova Região acesse:
+> Path           | Request
+> -------------- | ------
+> /regioes/      | POST
+
+e informe no corpo da requisição:
+```  
+{
+    "regiao_ciclo": 6,
+    "regiao_ano": 2020, 
+    "regiao_categoria": "povoado", 
+    "regiao_zona": "urbana", 
+    "localidade_localidade_id": 1
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"regiao_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** uma Região acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/regiao/1`:
+> Path              | Request
+> ----------------- | ------
+> /regioes/:id      | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+    "regiao_ciclo": 6,
+    "regiao_ano": 2020, 
+    "regiao_categoria": "bairro", 
+    "regiao_zona": "urbana", 
+    "localidade_localidade_id": 1
+}
+```
+Para **Visualizar** uma Região acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/regiao/1`:
+> Path              | Request
+> ----------------- | ------
+> /regioes/:id      | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/regioes/`
+> Path           | Request
+> -------------- | ------
+> /regioes/      | GET
 
 ## Localidade
 Localidades cadastradas em um município
