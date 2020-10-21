@@ -306,8 +306,47 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 
 ## Município
 Municípios cadastradas servindo de base para Localidades e Regiões
-Endpoint:
-> /municipios
+Endpoints:
+> Path           | Request
+> -------------- | ------
+> /municipios/      | GET e POST
+> /municipios/:id   | GET e UPDATE
+
+Para **Cadastrar** um novo Município acesse:
+> Path           | Request
+> -------------- | ------
+> /municipios/      | POST
+
+e informe no corpo da requisição:
+```  
+{
+    "municipio_nome": "Estância",
+    "municipio_cod_ibge": 2802106,
+    "municipio_sigla_uf": "SE"
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"localidade_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** um Município acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/municipios/1`:
+> Path           | Request
+> -------------- | ------
+> /municipios/:id      | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+    "municipio_nome": "Santa Luzia do Itanhy",
+    "municipio_cod_ibge": 2806305,
+    "municipio_sigla_uf": "SE"
+}
+```
+Para **Visualizar** um Município acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/municipios/1`:
+> Path           | Request
+> -------------- | ------
+> /municipios/:id      | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/municipios/`
+> Path           | Request
+> -------------- | ------
+> /municipios/      | GET
 
 ## Depósitos de focos para Aedes Aegypti
 Base de tipos e suas descrições
