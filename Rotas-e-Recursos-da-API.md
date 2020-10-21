@@ -51,7 +51,7 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /agente/     | GET
 
 ## Atividade do Dia
-Tipo de Atividade realizada no dia de trabalho
+Tipo de Atividade realizada no dia de trabalho <br>
 Endpoints:
 > Path        | Request
 > ----------- | ------
@@ -93,7 +93,7 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /atividade     | GET
 
 ## Tipo de Visita
-Tipo de Visita realizada no dia de trabalho
+Tipo de Visita realizada no dia de trabalho <br>
 Endpoints:
 > Path             | Request
 > ---------------- | ------
@@ -133,7 +133,7 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /visita/tipo/     | GET
 
 ## Tipo de Status de uma Visita
-Situação de uma Visita realizada
+Situação de uma Visita realizada <br>
 Endpoints:
 > Path               | Request
 > ------------------ | ------
@@ -173,7 +173,7 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /visita/status/    | GET
 
 ## Tipo de Imóvel Visitado
-Tipo de Imóvel visitado
+Tipo de Imóvel Visitado  <br>
 Endpoints:
 > Path             | Request
 > ---------------- | ------
@@ -213,7 +213,7 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /imovel/tipo/    | GET
 
 ## Região
-Regiões das localidades cadastradas para os ciclos
+Regiões das localidades cadastradas para os ciclos <br>
 Endpoints:
 > Path           | Request
 > -------------- | ------
@@ -261,7 +261,7 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /regioes/      | GET
 
 ## Localidade
-Localidades cadastradas em um município
+Localidades cadastradas em um município <br>
 Endpoints:
 > Path           | Request
 > -------------- | ------
@@ -305,7 +305,7 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /localidades/      | GET
 
 ## Município
-Municípios cadastradas servindo de base para Localidades e Regiões
+Municípios cadastradas servindo de base para Localidades e Regiões <br>
 Endpoints:
 > Path           | Request
 > -------------- | ------
@@ -349,7 +349,7 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /municipios/      | GET
 
 ## Depósitos de focos para Aedes Aegypti
-Base de tipos e suas descrições
+Base de tipos e suas descrições <br>
 Endpoints:
 > Path           | Request
 > -------------- | ------
@@ -391,9 +391,64 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > /depositos/      | GET
 
 ## Visitas
-Informações coletadas pelo agente de endemias durante uma visita domiciliar
-Disponível por meio da rota:
-> /visitas
+Informações coletadas pelo agente de endemias durante uma visita domiciliar <br>
+Endpoints:
+> Path           | Request
+> -------------- | ------
+> /visitas/      | GET e POST
+> /visitas/:id   | GET e UPDATE
+
+Para **Cadastrar** uma nova Visita acesse:
+> Path           | Request
+> -------------- | ------
+> /visitas/      | POST
+
+e informe no corpo da requisição:
+```  
+{
+	"visita_lado_da_rua": "47-A", 
+	"visita_n_casa": 215, 
+	"visita_observacao": "Sem Observações",
+	"visita_cns_responsavel": "333331111144444",
+	"visita_data_nasc_responsavel": "15/12/2000",
+	"regiao_id": 1,
+	"visita_tipo_id": 1,
+	"imovel_tipo_id": 1,
+	"visita_status_id": 3,
+	"agente_id": 1,
+	"atv_dia_id": 13
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"visita_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
+Para **Editar** uma Visita acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/visitas/1`:
+> Path           | Request
+> -------------- | ------
+> /visitas/:id      | UPDATE ou PUT
+
+e informe no corpo da requisição as mudanças que pretende realizar:<br>
+```  
+{
+	"visita_lado_da_rua": "47-A", 
+	"visita_n_casa": 216, 
+	"visita_observacao": "Sem Observações",
+	"visita_cns_responsavel": "333331111144444",
+	"visita_data_nasc_responsavel": "15/12/2000",
+	"regiao_id": 1,
+	"visita_tipo_id": 1,
+	"imovel_tipo_id": 1,
+	"visita_status_id": 3,
+	"agente_id": 1,
+	"atv_dia_id": 13
+}
+```
+Para **Visualizar** uma Visita acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/visitas/1`:
+> Path           | Request
+> -------------- | ------
+> /visitas/:id      | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/visitas/`
+> Path           | Request
+> -------------- | ------
+> /visitas/      | GET
 
 ## Depósitos por Visita
 Informações sobre depósitos identificados ou tratados pelo agente de endemias durante uma visita domiciliar
