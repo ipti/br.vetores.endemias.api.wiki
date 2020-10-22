@@ -1,0 +1,1 @@
+![Modelo ER](https://github.com/ipti/br.vetores.endemias.api/blob/master/docs/release-0.1%20-%20ER%20-%20Diagrama%20F%C3%ADsico.png?raw=true)
