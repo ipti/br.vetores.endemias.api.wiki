@@ -507,3 +507,23 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 > Path           | Request
 > -------------- | ------
 > /depositosvisitas/      | GET
+
+## Busca de agentes cadastrados
+Informações sobre agentes de endemias cadastrados para simplificar o processo de login no aplicativo <br>
+Endpoints:
+> Path           | Request
+> -------------- | ------
+> /sessions      | POST
+
+Para **Buscar** um usuário agente de endemias acesse:
+> Path           | Request
+> -------------- | ------
+> /sessions/     | POST
+
+e informe no corpo da requisição:
+```
+{
+  "agente_cns": "999990000077777",
+}
+```
+Uma resposta em JSON é retornada em caso de sucesso, com os campos `{"agente_id, agente_cns, agente_apelido e agente_nome_completo}`. Dados necessários para apresentar na tela de Dashboard do aplicativo. <br>
