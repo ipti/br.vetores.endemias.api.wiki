@@ -175,15 +175,15 @@ ou caso deseje consultar todos os registros, apenas acesse o recurso com uma req
 ## Tipo de Imóvel Visitado
 Tipo de Imóvel Visitado  <br>
 Endpoints:
-> Path             | Request
-> ---------------- | ------
-> /imovel/tipo/    | GET e POST
-> /imovel/tipo/:id | GET e UPDATE
+> Path              | Request
+> ----------------- | ------
+> /imovel/tipos/    | GET e POST
+> /imovel/tipos/:id | GET e UPDATE
 
 Para **Cadastrar** um novo Tipo de Imóvel Visitado acesse:
-> Path             | Request
-> ---------------- | ------
-> /imovel/tipo/    | POST
+> Path              | Request
+> ----------------- | ------
+> /imovel/tipos/    | POST
 
 e informe no corpo da requisição:
 ```  
@@ -193,9 +193,9 @@ e informe no corpo da requisição:
 ```
 Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"imovel_tipo_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
 Para **Editar** um Tipo de Imóvel Visitado acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/imovel/tipo/1`:
-> Path                | Request
-> ------------------- | ------
-> /imovel/tipo/:id    | UPDATE ou PUT
+> Path                 | Request
+> -------------------- | ------
+> /imovel/tipos/:id    | UPDATE ou PUT
 
 e informe no corpo da requisição as mudanças que pretende realizar:<br>
 ```  
@@ -203,14 +203,14 @@ e informe no corpo da requisição as mudanças que pretende realizar:<br>
    "imovel_tipo_descricao": "Comercial"
 }
 ```
-Para **Visualizar** um Tipo de Imóvel Visitado acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/imovel/tipo/1`:
-> Path                | Request
-> ------------------- | ------
-> /imovel/tipo/:id    | GET
-ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/imovel/tipo/`
-> Path             | Request
-> ---------------- | ------
-> /imovel/tipo/    | GET
+Para **Visualizar** um Tipo de Imóvel Visitado acesse o recurso informando o ID do registro que deseja consultar, por exemplo: `/imovel/tipos/1`:
+> Path                 | Request
+> -------------------- | ------
+> /imovel/tipos/:id    | GET
+ou caso deseje consultar todos os registros, apenas acesse o recurso com uma requisição GET, por exemplo: `/imovel/tipos/`
+> Path              | Request
+> ----------------- | ------
+> /imovel/tipos/    | GET
 
 ## Região
 Regiões das localidades cadastradas para os ciclos <br>
