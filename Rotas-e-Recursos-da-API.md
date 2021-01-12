@@ -192,7 +192,7 @@ e informe no corpo da requisição:
 }
 ```
 Uma resposta em JSON é retornada em caso de sucesso, com o campo `{"imovel_tipo_id": 1}` informando o ID cadastrado e os demais campos enviados anteriormente.<br>
-Para **Editar** um Tipo de Imóvel Visitado acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/imovel/tipo/1`:
+Para **Editar** um Tipo de Imóvel Visitado acesse o recurso informando o ID do registro que deseja alterar, por exemplo: `/imovel/tipos/1`:
 > Path                 | Request
 > -------------------- | ------
 > /imovel/tipos/:id    | UPDATE ou PUT
