@@ -1,0 +1,1 @@
+O aplicativo CLIC Agente foi desenvolvido na plataforma _Low-Code **AppGyver Composer Pro**_. Uma plataforma que permite desenvolver aplicativos para vários formatos, como por exemplo, _Mobile, Desktop, Browsers,_ TV e outros. Possui interface de usuário 'arraste e solte' e construtor de fluxo de lógica visual
