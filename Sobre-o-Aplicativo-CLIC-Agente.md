@@ -2,9 +2,30 @@ O aplicativo CLIC Agente foi desenvolvido na plataforma Low-Code AppGyver Compos
 
 ## Tela - Login
 <img src="assets/img01.png" height="500px" align="left"/> 
-O botão continuar contém a lógica para acesso as funções do aplicativo. 
-Primeiro teste: Se o campo é vazio, emite notificação de alerta para o usuário corrigir as informações
-
+O botão **Continuar** contém a lógica para acesso as funções do aplicativo. <br>
+Primeiro teste: Se o campo é vazio, emite notificação de alerta para o usuário corrigir as informações. <br>
+Segundo teste: Se o valor digitado está na base de dados, ou seja, existe um retorno válido da API, então o resultado é armazenado em **variáveis do aplicativo**. Uma notificação de sucesso é mostrada ao usuário e a navegação vai para a 'Tela Dashboard'. Porém, caso o valor digitado não esteja na base de dados, uma notificação de alerta explicando o que aconteceu é mostrada ao usuário.
+<br>
+<br>
+O botão **Não possui cadastro** navega para a 'Tela Como se cadastrar'. 
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
 ## Tela - Como se cadastrar
 <img src="assets/img02.png" height="500px" align="letf"/>
